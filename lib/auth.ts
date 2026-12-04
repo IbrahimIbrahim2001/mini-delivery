@@ -10,7 +10,13 @@ export async function getCurrentUser() {
 
   const user = users.find((u) => String(u.id) === id)
   if (!user) return null
-  return { id: user.id, role: user.role, email: user.email, name: user.name }
+  return {
+    id: user.id,
+    role: user.role,
+    email: user.email,
+    name: user.name,
+    phone: "phone" in user ? user.phone : undefined,
+  }
 }
 
 export async function requireAdmin() {

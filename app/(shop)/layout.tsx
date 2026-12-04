@@ -1,9 +1,21 @@
-import React from "react"
+import { CartHydrator } from "@/components/shop/cart-hydrator"
+import { ShopHeader } from "@/components/shop/shop-header"
+import { getCurrentUser } from "@/lib/auth"
 
-export default function ShopLayout({
+export const instant = false
+
+export default async function ShopLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  return <>{children}</>
+  const user = await getCurrentUser()
+
+  return (
+    <div className="flex min-h-svh flex-col">
+      <CartHydrator />
+      <ShopHeader userName={user?.name ?? ""} />
+      <main className="flex-1">{children}</main>
+    </div>
+  )
 }
