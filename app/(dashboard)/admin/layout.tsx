@@ -1,9 +1,13 @@
+import { requireAdmin } from "@/lib/auth"
 import React from "react"
 
-export default function AdminLayout({
+export const instant = false
+
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  await requireAdmin()
   return <>{children}</>
 }

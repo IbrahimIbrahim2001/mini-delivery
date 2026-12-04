@@ -1,15 +1,14 @@
 "use server"
 
 import { cookies } from "next/headers"
-import { redirect } from "next/navigation"
-
+import { SESSION_COOKIE } from "@/lib/auth"
 import users from "@/data/users.json"
 import { loginSchema, type LoginSchemaType } from "./schemas"
 
 export async function login(payload: LoginSchemaType) {
   const parsed = loginSchema.safeParse(payload)
   if (!parsed.success) {
-    return { status: false as const, message: "بيانات غير صالحة" }
+    return { status: false, message: "بيانات غير صالحة" }
   }
 
   const { email, password } = parsed.data
@@ -24,12 +23,13 @@ export async function login(payload: LoginSchemaType) {
     }
   }
 
-  ;(await cookies()).set("session", String(user.id), {
+  const isAdmin = user.role === "admin";
+
+  (await cookies()).set(SESSION_COOKIE, String(user.id), {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: 60 * 60 * 24 * 7,
+    ...(isAdmin ? {} : { maxAge: 60 * 60 * 24 * 30 }),
   })
 
   return {
@@ -39,6 +39,5 @@ export async function login(payload: LoginSchemaType) {
 }
 
 export async function logout() {
-  (await cookies()).delete("session")
-  redirect("/login")
+  (await cookies()).delete(SESSION_COOKIE)
 }
