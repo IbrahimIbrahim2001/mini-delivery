@@ -13,6 +13,7 @@
         "email": "client@gmail.com",
         "password": "client123",
         "role": "client",
-        "name": "عميل 1"
+        "name": "عميل 1",
+        "phone": "0901234567"
     }
 ]
