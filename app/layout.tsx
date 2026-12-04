@@ -3,6 +3,7 @@ import { Cairo } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 import "./globals.css"
+import { Toaster } from "@/components/ui/sonner"
 
 const interHeading = Cairo({
   subsets: ["arabic", "latin"],
@@ -33,6 +34,7 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
+        <Toaster />
       </body>
     </html>
   )
