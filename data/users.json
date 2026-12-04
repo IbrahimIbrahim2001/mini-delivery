@@ -2,6 +2,7 @@
     {
         "id": 1,
         "username": "admin",
+        "email": "admin@gmail.com",
         "password": "admin123",
         "role": "admin",
         "name": "1 المدير"
@@ -9,6 +10,7 @@
     {
         "id": 2,
         "username": "client",
+        "email": "client@gmail.com",
         "password": "client123",
         "role": "client",
         "name": "عميل 1"
