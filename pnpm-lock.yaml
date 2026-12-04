@@ -42,8 +42,8 @@ importers:
         specifier: ^7.92.0
         version: 7.92.0(@types/react@19.3.3)(react@19.3.1)
       react-leaflet:
-        specifier: 6.0.0-beta.1
-        version: 6.0.0-beta.1(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^5.0.0
+        version: 5.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       shadcn:
         specifier: ^4.23.1
         version: 4.23.1
@@ -690,10 +690,10 @@ packages:
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
 
-  '@react-leaflet/core@4.0.0-beta.1':
-    resolution: {integrity: sha512-+knXstn/fKydnSaCaCwfh+ocLUDJHc068k8dl7MJsP8Dn1Yvq6iGdmrrZ6TJOLSFeUCDpkAUvv2Hllz3bp63Zw==}
+  '@react-leaflet/core@3.0.0':
+    resolution: {integrity: sha512-3EWmekh4Nz+pGcr+xjf0KNyYfC3U2JjnkWsh0zcqaexYqmmB5ZhH37kz41JXGmKzpaMZCnPofBBm64i+YrEvGQ==}
     peerDependencies:
-      leaflet: 2.0.0-beta.5
+      leaflet: ^1.9.0
       react: ^19.0.0
       react-dom: ^19.0.0
 
@@ -2425,10 +2425,10 @@ packages:
   react-is@16.13.1:
     resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}
 
-  react-leaflet@6.0.0-beta.1:
-    resolution: {integrity: sha512-c2KrQPBrAi+b+204kDOin5n5tH20bigAQ9weOSAPuDxw28mJ+ha4wBYClum5Tle9k5nV8JKVhwegMxPMxTHpNw==}
+  react-leaflet@5.0.0:
+    resolution: {integrity: sha512-CWbTpr5vcHw5bt9i4zSlPEVQdTVcML390TjeDG0cK59z1ylexpqC6M1PJFjV8jD7CF+ACBFsLIDs6DRMoLEofw==}
     peerDependencies:
-      leaflet: 2.0.0-beta.5
+      leaflet: ^1.9.0
       react: ^19.0.0
       react-dom: ^19.0.0
 
@@ -3381,7 +3381,7 @@ snapshots:
 
   '@nolyfill/is-core-module@1.0.39': {}
 
-  '@react-leaflet/core@4.0.0-beta.1(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@react-leaflet/core@3.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       leaflet: 1.9.4
       react: 19.3.1
@@ -5147,9 +5147,9 @@ snapshots:
 
   react-is@16.13.1: {}
 
-  react-leaflet@6.0.0-beta.1(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-leaflet@5.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
-      '@react-leaflet/core': 4.0.0-beta.1(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@react-leaflet/core': 3.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       leaflet: 1.9.4
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)

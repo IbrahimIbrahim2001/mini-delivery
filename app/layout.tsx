@@ -1,17 +1,18 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google"
+import { Cairo } from "next/font/google"
 
-import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
+import "./globals.css"
 
-const interHeading = Inter({subsets:['latin'],variable:'--font-heading'});
-
-const fontSans = Geist({
-  subsets: ["latin"],
-  variable: "--font-sans",
+const interHeading = Cairo({
+  subsets: ["arabic", "latin"],
+  variable: "--font-heading",
 })
 
-const geistMono = Geist_Mono({subsets:['latin'],variable:'--font-mono'})
+const fontSans = Cairo({
+  subsets: ["arabic", "latin"],
+  variable: "--font-sans",
+})
 
 export default function RootLayout({
   children,
@@ -20,9 +21,15 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      dir="rtl"
+      lang="ar"
       suppressHydrationWarning
-      className={cn("antialiased", fontSans.variable, "font-mono", geistMono.variable, interHeading.variable)}
+      className={cn(
+        "antialiased",
+        fontSans.variable,
+        interHeading.variable,
+        "font-sans"
+      )}
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
