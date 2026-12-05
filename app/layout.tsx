@@ -1,10 +1,9 @@
 import { Cairo } from "next/font/google"
 
 import { ThemeProvider } from "@/components/theme-provider"
+import { Toaster } from "@/components/ui/sonner"
 import { cn } from "@/lib/utils"
 import "./globals.css"
-import { Toaster } from "@/components/ui/sonner"
-import { NuqsAdapter } from "nuqs/adapters/next"
 
 const interHeading = Cairo({
   subsets: ["arabic", "latin"],
@@ -34,9 +33,7 @@ export default function RootLayout({
       )}
     >
       <body>
-        <NuqsAdapter>
-          <ThemeProvider>{children}</ThemeProvider>
-        </NuqsAdapter>
+        <ThemeProvider>{children}</ThemeProvider>
         <Toaster />
       </body>
     </html>
