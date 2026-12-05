@@ -7,7 +7,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { useOrderStore, type OrderStatus } from "@/stores/order-store"
+import { Order, useOrderStore, type OrderStatus } from "@/stores/order-store"
 
 const STATUS_OPTIONS: { value: OrderStatus; label: string }[] = [
   { value: "pending", label: "قيد الانتظار" },
@@ -16,13 +16,12 @@ const STATUS_OPTIONS: { value: OrderStatus; label: string }[] = [
   { value: "cancelled", label: "ملغي" },
 ]
 
-export function OrderStatusSelect({
-  orderId,
-  status,
-}: {
+interface OrderStatusSelectProps {
   orderId: string
-  status: OrderStatus
-}) {
+  status: Order["status"]
+}
+
+export function OrderStatusSelect({ orderId, status }: OrderStatusSelectProps) {
   const updateOrderStatus = useOrderStore((state) => state.updateOrderStatus)
 
   return (
