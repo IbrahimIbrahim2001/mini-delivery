@@ -1,3 +1,4 @@
+import { AdminHeader } from "@/components/dashboard/admin-header"
 import { OrderHydrator } from "@/components/order-hydrator"
 import { requireAdmin } from "@/lib/auth"
 import React from "react"
@@ -7,11 +8,13 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode
 }) {
-  await requireAdmin()
+  const user = await requireAdmin()
+
   return (
-    <>
+    <div className="flex min-h-svh flex-col">
       <OrderHydrator />
-      {children}
-    </>
+      <AdminHeader userName={user.name} />
+      <main className="flex-1">{children}</main>
+    </div>
   )
 }
