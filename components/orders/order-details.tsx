@@ -7,6 +7,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import { useOrderStore } from "@/stores/order-store"
 import { OrderStatusSelect } from "../dashboard/order-status-select"
+import { STORE_LOCATION } from "@/lib/geo"
+import { TrackingMap } from "../map/tracking-map-loader"
+import { useDriverSimulation } from "@/hooks/use-driver-simulation"
 
 interface OrderDetailsProps {
   id: string
@@ -14,6 +17,11 @@ interface OrderDetailsProps {
 
 export function OrderDetails({ id }: OrderDetailsProps) {
   const order = useOrderStore((s) => s.orders.find((o) => o.id === id))
+
+  const { position, arrived } = useDriverSimulation(
+    order?.location ?? STORE_LOCATION,
+    order?.status === "delivering"
+  )
 
   if (!order) {
     return (
@@ -62,8 +70,17 @@ export function OrderDetails({ id }: OrderDetailsProps) {
           <p className="font-bold">الإجمالي: {order.total}</p>
         </CardContent>
       </Card>
-
-      {/* the tracking map goes here next */}
+      {/* tracking map */}
+      <div className="mt-4 space-y-2">
+        <TrackingMap customer={order.location} driver={position} />
+        <p className="text-sm text-muted-foreground">
+          {order.status !== "delivering"
+            ? "التتبع متاح عندما تكون الحالة قيد التوصيل"
+            : arrived
+              ? "وصل السائق"
+              : "السائق في الطريق"}
+        </p>
+      </div>
     </div>
   )
 }
