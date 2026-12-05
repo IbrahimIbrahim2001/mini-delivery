@@ -16,6 +16,7 @@ import {
   useOrderStore,
   type OrderStatus,
 } from "@/stores/order-store"
+import Link from "next/link"
 
 const STATUS_FILTERS: { value: OrderStatus | "all"; label: string }[] = [
   { value: "all", label: "الكل" },
@@ -38,7 +39,9 @@ export function OrdersTable() {
   }
 
   const filteredOrders =
-    filter === "all" ? orders : orders.filter((order) => order.status === filter)
+    filter === "all"
+      ? orders
+      : orders.filter((order) => order.status === filter)
 
   return (
     <div className="space-y-4">
@@ -74,7 +77,12 @@ export function OrdersTable() {
             {filteredOrders.map((order) => (
               <TableRow key={order.id}>
                 <TableCell className="font-mono text-xs">
-                  {order.id.slice(0, 8)}
+                  <Link
+                    href={`/admin/orders/${order.id}`}
+                    className="text-primary underline underline-offset-4 hover:underline"
+                  >
+                    {order.id.slice(0, 8)}
+                  </Link>
                 </TableCell>
                 <TableCell>{order.customer.name}</TableCell>
                 <TableCell dir="ltr">{order.customer.phone}</TableCell>
@@ -93,13 +101,10 @@ export function OrdersTable() {
                   <OrderStatusSelect orderId={order.id} status={order.status} />
                 </TableCell>
                 <TableCell>
-                  {new Date(order.createdAt).toLocaleString(
-                    "ar-SY-u-nu-latn",
-                    {
-                      dateStyle: "short",
-                      timeStyle: "short",
-                    }
-                  )}
+                  {new Date(order.createdAt).toLocaleString("ar-SY-u-nu-latn", {
+                    dateStyle: "short",
+                    timeStyle: "short",
+                  })}
                 </TableCell>
               </TableRow>
             ))}
