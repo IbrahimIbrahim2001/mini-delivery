@@ -24,6 +24,7 @@ export default async function CheckoutPage() {
         العودة للرئيسية
       </Link>
       <CheckoutClient
+        customerId={user.id}
         defaultName={user.name}
         defaultPhone={user.phone ?? ""}
       />

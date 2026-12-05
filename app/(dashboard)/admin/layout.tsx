@@ -1,3 +1,4 @@
+import { OrderHydrator } from "@/components/order-hydrator"
 import { requireAdmin } from "@/lib/auth"
 import React from "react"
 
@@ -7,5 +8,10 @@ export default async function AdminLayout({
   children: React.ReactNode
 }) {
   await requireAdmin()
-  return <>{children}</>
+  return (
+    <>
+      <OrderHydrator />
+      {children}
+    </>
+  )
 }

@@ -6,11 +6,13 @@ import { OrderSummary } from "@/components/checkout/order-summary"
 import { STORE_LOCATION, deliveryFee, distanceKm, type LatLng } from "@/lib/geo"
 
 type CheckoutClientProps = {
+  customerId: number
   defaultName: string
   defaultPhone: string
 }
 
 export function CheckoutClient({
+  customerId,
   defaultName,
   defaultPhone,
 }: CheckoutClientProps) {
@@ -22,6 +24,7 @@ export function CheckoutClient({
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <CheckoutForm
+        customerId={customerId}
         defaultName={defaultName}
         defaultPhone={defaultPhone}
         location={location}

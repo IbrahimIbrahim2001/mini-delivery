@@ -23,8 +23,10 @@ import { Input } from "@/components/ui/input"
 import { type LatLng } from "@/lib/geo"
 import { checkoutSchema, type CheckoutSchemaType } from "@/lib/schemas"
 import { useCartStore } from "@/stores/cart-store"
+import { useOrderStore } from "@/stores/order-store"
 
 type CheckoutFormProps = {
+  customerId: number
   defaultName: string
   defaultPhone: string
   location: LatLng | null
@@ -34,6 +36,7 @@ type CheckoutFormProps = {
 }
 
 export function CheckoutForm({
+  customerId,
   defaultName,
   defaultPhone,
   location,
@@ -71,8 +74,10 @@ export function CheckoutForm({
     },
   })
 
-  function onSubmit() {
-    if (useCartStore.getState().items.length === 0) {
+  function onSubmit(data: CheckoutSchemaType) {
+    const items = useCartStore.getState().items
+
+    if (items.length === 0) {
       toast.error("السلة فارغة")
       return
     }
@@ -81,6 +86,31 @@ export function CheckoutForm({
       toast.error("حدد موقع التوصيل على الخريطة أولاً")
       return
     }
+
+    const subtotal = items.reduce(
+      (sum, item) => sum + item.price * item.quantity,
+      0
+    )
+
+    useOrderStore.getState().createOrder({
+      customerId,
+      customer: {
+        name: data.name,
+        phone: data.phone,
+        address: data.address,
+        notes: data.notes || undefined,
+      },
+      items: items.map((item) => ({
+        productId: item.id,
+        name: item.name,
+        price: item.price,
+        qty: item.quantity,
+      })),
+      subtotal,
+      deliveryFee: fee,
+      total: Math.round((subtotal + fee) * 100) / 100,
+      location,
+    })
 
     toast.success("تم استلام طلبك بنجاح")
     clear()
