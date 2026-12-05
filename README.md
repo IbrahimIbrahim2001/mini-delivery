@@ -1,21 +1,35 @@
-# Next.js template
+# Mini Delivery
 
-This is a Next.js template with shadcn/ui.
+Arabic (RTL), responsive mini delivery app built with Next.js (App Router), TypeScript, Tailwind CSS and shadcn/ui.
 
-## Adding components
+**Live demo:** https://mini-delivery-delta.vercel.app/
 
-To add components to your app, run the following command:
+## Test accounts
+
+| Role   | Email            | Password  |
+| ------ | ---------------- | --------- |
+| Admin  | admin@gmail.com  | admin123  |
+| Client | client@gmail.com | client123 |
+
+## Features
+
+- **Storefront and cart:** product list, cart saved in LocalStorage, checkout form validated with React Hook Form and Zod.
+- **Location and delivery fee:** Leaflet map with Geolocation or a draggable pin. The delivery fee is calculated automatically from the Haversine distance between the store and the customer.
+- **Admin dashboard:** orders table with search and status filter, and optimistic status updates with rollback on failure.
+- **Live tracking (simulation):** the order page shows a driver moving toward the customer, updating every 3 seconds.
+
+## Tech stack
+
+Next.js 16, React 19, TypeScript, Tailwind CSS v4, shadcn/ui (Base UI), zustand, React Hook Form, Zod, react-leaflet.
+
+## Run locally
 
 ```bash
-npx shadcn@latest add button
+pnpm install
+pnpm dev
 ```
 
-This will place the ui components in the `components` directory.
+## Notes
 
-## Using components
-
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button";
-```
+- Users come from `src/data/users.json`. Login is a Server Action that sets an httpOnly cookie, and `/admin` is protected by `proxy.ts` and a server-side role check.
+- Cart and orders are stored in LocalStorage (no backend), so each browser has its own data.
