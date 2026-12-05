@@ -10,8 +10,6 @@ import { AddToCartButton } from "@/components/shop/add-to-cart-button"
 import { getCurrentUser } from "@/lib/auth"
 import { getMeals } from "@/lib/data"
 
-export const instant = false
-
 export default async function ShopPage() {
   const user = await getCurrentUser()
 

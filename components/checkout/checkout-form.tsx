@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
+import { DeliveryMap } from "@/components/map/delivery-map-loader"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -19,17 +20,42 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { type LatLng } from "@/lib/geo"
 import { checkoutSchema, type CheckoutSchemaType } from "@/lib/schemas"
 import { useCartStore } from "@/stores/cart-store"
 
 type CheckoutFormProps = {
   defaultName: string
   defaultPhone: string
+  location: LatLng | null
+  onLocationChange: (location: LatLng) => void
+  km: number
+  fee: number
 }
 
-export function CheckoutForm({ defaultName, defaultPhone }: CheckoutFormProps) {
+export function CheckoutForm({
+  defaultName,
+  defaultPhone,
+  location,
+  onLocationChange,
+  km,
+  fee,
+}: CheckoutFormProps) {
   const router = useRouter()
   const clear = useCartStore((state) => state.clear)
+
+  function locateMe() {
+    if (!navigator.geolocation) {
+      toast.error("المتصفح لا يدعم تحديد الموقع")
+      return
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => onLocationChange([pos.coords.latitude, pos.coords.longitude]),
+      () => toast.error("تعذر تحديد موقعك، حرّك الدبوس يدوياً"),
+      { enableHighAccuracy: true, timeout: 10000 }
+    )
+  }
 
   const {
     register,
@@ -48,6 +74,11 @@ export function CheckoutForm({ defaultName, defaultPhone }: CheckoutFormProps) {
   function onSubmit() {
     if (useCartStore.getState().items.length === 0) {
       toast.error("السلة فارغة")
+      return
+    }
+
+    if (!location) {
+      toast.error("حدد موقع التوصيل على الخريطة أولاً")
       return
     }
 
@@ -98,6 +129,18 @@ export function CheckoutForm({ defaultName, defaultPhone }: CheckoutFormProps) {
               />
               <FieldError errors={[errors.address]} />
             </Field>
+            <Field>
+              <FieldLabel>موقع التوصيل</FieldLabel>
+              <div className="flex">
+                <Button type="button" variant="outline" onClick={locateMe}>
+                  تحديد موقعي تلقائياً
+                </Button>
+              </div>
+              <DeliveryMap value={location} onChange={onLocationChange} />
+              <p className="text-sm text-muted-foreground">
+                المسافة: {km.toFixed(1)} كم — رسوم التوصيل: {fee}
+              </p>
+            </Field>
             <Field data-invalid={!!errors.notes}>
               <FieldLabel htmlFor="notes">ملاحظات (اختياري)</FieldLabel>
               <Input
@@ -109,7 +152,7 @@ export function CheckoutForm({ defaultName, defaultPhone }: CheckoutFormProps) {
               <FieldError errors={[errors.notes]} />
             </Field>
             <Field>
-              <Button type="submit" disabled={isSubmitting}>
+              <Button type="submit" disabled={isSubmitting || !location}>
                 {isSubmitting ? "جارٍ الإرسال..." : "تأكيد الطلب"}
               </Button>
             </Field>

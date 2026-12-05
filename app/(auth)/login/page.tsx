@@ -2,8 +2,6 @@ import { LoginForm } from "@/components/auth/login-form"
 import { getCurrentUser } from "@/lib/auth"
 import { redirect } from "next/navigation"
 
-export const instant = false
-
 export default async function LoginPage() {
   const user = await getCurrentUser()
 

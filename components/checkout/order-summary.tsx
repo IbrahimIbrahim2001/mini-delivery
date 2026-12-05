@@ -12,7 +12,7 @@ import {
 } from "@/stores/cart-store"
 import { cn } from "@/lib/utils"
 
-export function OrderSummary() {
+export function OrderSummary({ deliveryFee }: { deliveryFee: number }) {
   const items = useCartStore((state) => state.items)
   const count = useCartStore(selectCartCount)
   const total = useCartStore(selectCartTotal)
@@ -88,9 +88,20 @@ export function OrderSummary() {
           ))}
         </ul>
         <Separator />
-        <div className="flex items-center justify-between text-sm font-medium">
-          <span>المجموع</span>
-          <span>{total}</span>
+        <div className="flex flex-col gap-2 text-sm">
+          <div className="flex items-center justify-between">
+            <span className="text-muted-foreground">المجموع الفرعي</span>
+            <span>{total}</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-muted-foreground">رسوم التوصيل</span>
+            <span>{deliveryFee}</span>
+          </div>
+        </div>
+        <Separator />
+        <div className="flex items-center justify-between font-medium">
+          <span>الإجمالي</span>
+          <span>{Math.round((total + deliveryFee) * 100) / 100}</span>
         </div>
       </CardContent>
     </Card>

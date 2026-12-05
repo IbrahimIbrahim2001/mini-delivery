@@ -1,8 +1,7 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { RiArrowRightLine } from "@remixicon/react"
-import { CheckoutForm } from "@/components/checkout/checkout-form"
-import { OrderSummary } from "@/components/checkout/order-summary"
+import { CheckoutClient } from "@/components/checkout/checkout-client"
 import { buttonVariants } from "@/components/ui/button"
 import { getCurrentUser } from "@/lib/auth"
 import { cn } from "@/lib/utils"
@@ -24,10 +23,10 @@ export default async function CheckoutPage() {
         <RiArrowRightLine className="size-4" />
         العودة للرئيسية
       </Link>
-      <div className="grid gap-6 md:grid-cols-2">
-        <CheckoutForm defaultName={user.name} defaultPhone={user.phone ?? ""} />
-        <OrderSummary />
-      </div>
+      <CheckoutClient
+        defaultName={user.name}
+        defaultPhone={user.phone ?? ""}
+      />
     </div>
   )
 }

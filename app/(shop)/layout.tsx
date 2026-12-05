@@ -2,8 +2,6 @@ import { CartHydrator } from "@/components/shop/cart-hydrator"
 import { ShopHeader } from "@/components/shop/shop-header"
 import { getCurrentUser } from "@/lib/auth"
 
-export const instant = false
-
 export default async function ShopLayout({
   children,
 }: {
