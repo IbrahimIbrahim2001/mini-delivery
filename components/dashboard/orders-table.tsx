@@ -1,6 +1,6 @@
 "use client"
 
-import { Badge } from "@/components/ui/badge"
+import { OrderStatusSelect } from "@/components/dashboard/order-status-select"
 import {
   Table,
   TableBody,
@@ -9,28 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import {
-  selectOrders,
-  useOrderStore,
-  type OrderStatus,
-} from "@/stores/order-store"
-
-const statusLabels: Record<OrderStatus, string> = {
-  pending: "قيد الانتظار",
-  delivering: "قيد التوصيل",
-  done: "مكتمل",
-  cancelled: "ملغي",
-}
-
-const statusVariants: Record<
-  OrderStatus,
-  "secondary" | "default" | "outline" | "destructive"
-> = {
-  pending: "secondary",
-  delivering: "default",
-  done: "outline",
-  cancelled: "destructive",
-}
+import { selectOrders, useOrderStore } from "@/stores/order-store"
 
 export function OrdersTable() {
   const orders = useOrderStore(selectOrders)
@@ -77,9 +56,7 @@ export function OrdersTable() {
             </TableCell>
             <TableCell>{order.total}</TableCell>
             <TableCell>
-              <Badge variant={statusVariants[order.status]}>
-                {statusLabels[order.status]}
-              </Badge>
+              <OrderStatusSelect orderId={order.id} status={order.status} />
             </TableCell>
             <TableCell>
               {new Date(order.createdAt).toLocaleString("ar-SY-u-nu-latn", {
