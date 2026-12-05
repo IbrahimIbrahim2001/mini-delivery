@@ -6,6 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { AddToCartButton } from "@/components/shop/add-to-cart-button"
 import { getCurrentUser } from "@/lib/auth"
 import { getMeals } from "@/lib/data"
 
@@ -29,9 +30,12 @@ export default async function ShopPage() {
                 <CardTitle>{meal.name}</CardTitle>
                 <CardDescription>{meal.description}</CardDescription>
               </CardHeader>
-              <CardContent className="flex items-center justify-between text-sm">
-                <span className="text-muted-foreground">{meal.category}</span>
-                <span className="font-medium">{meal.price} ل.س</span>
+              <CardContent className="flex items-center justify-between gap-3 text-sm">
+                <div className="flex flex-col">
+                  <span className="text-muted-foreground">{meal.category}</span>
+                  <span className="font-medium">{meal.price}</span>
+                </div>
+                <AddToCartButton meal={meal} />
               </CardContent>
             </Card>
           </div>
